@@ -1,0 +1,39 @@
+;; Home row mods for the Cyboard Imprint, timed like its pre-Studio ZMK firmware.
+;; The keyboard sends plain letters on the home row. kanata adds the holds.
+;; Emergency exit: Left Ctrl + Space + Esc.
+
+(defcfg
+  ;; Every key has to pass through kanata, or a hold cannot see the key that follows it.
+  process-unmapped-keys yes
+  tap-hold-require-prior-idle 125
+  linux-dev-names-include ("ZMK Project Imprint Keyboard")
+  ;; The service has to start at boot even when the keyboard is unplugged.
+  linux-continue-if-no-devs-found yes
+)
+
+;; A hold resolves as a modifier only when a key of the other hand follows.
+(defhands
+  (left  grv 1 2 3 4 5 tab q w e r t caps a s d f g lsft z x c v b)
+  (right 6 7 8 9 0 - = bspc y u i o p [ ] \ h j k l ; ' ret n m , . / rsft))
+
+(defsrc
+  a s d f j k l ;
+)
+
+(defalias
+  ;; Ctrl, Alt, Super: 200 ms, typing pause 125 ms
+  a (tap-hold-opposite-hand-release 200 a lctl (timeout hold) (same-hand ignore))
+  s (tap-hold-opposite-hand-release 200 s lalt (timeout hold) (same-hand ignore))
+  d (tap-hold-opposite-hand-release 200 d lmet (timeout hold) (same-hand ignore))
+  k (tap-hold-opposite-hand-release 200 k rmet (timeout hold) (same-hand ignore))
+  l (tap-hold-opposite-hand-release 200 l ralt (timeout hold) (same-hand ignore))
+  ; (tap-hold-opposite-hand-release 200 ; rctl (timeout hold) (same-hand ignore))
+
+  ;; Shift: 275 ms, typing pause 150 ms
+  f (tap-hold-opposite-hand-release 275 f lsft (timeout hold) (same-hand ignore) (require-prior-idle 150))
+  j (tap-hold-opposite-hand-release 275 j rsft (timeout hold) (same-hand ignore) (require-prior-idle 150))
+)
+
+(deflayer base
+  @a @s @d @f @j @k @l @;
+)
