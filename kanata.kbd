@@ -6,7 +6,8 @@
   ;; Every key has to pass through kanata, or a hold cannot see the key that follows it.
   process-unmapped-keys yes
   tap-hold-require-prior-idle 125
-  linux-dev-names-include ("ZMK Project Imprint Keyboard")
+  ;; The Imprint reports a different name over USB and over Bluetooth.
+  linux-dev-names-include ("ZMK Project Imprint Keyboard" "Imprint Keyboard")
   ;; The service has to start at boot even when the keyboard is unplugged.
   linux-continue-if-no-devs-found yes
 )

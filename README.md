@@ -27,7 +27,7 @@ A held key stays a letter in two cases:
 - It is released before either of the above happens. Same-hand rolls land here.
 - It is pressed within the typing pause after another key. Fast typing never triggers a modifier.
 
-kanata only grabs the device named `ZMK Project Imprint Keyboard`. Other keyboards and the trackballs are untouched.
+kanata only grabs the Imprint, named `ZMK Project Imprint Keyboard` over USB and `Imprint Keyboard` over Bluetooth. Other keyboards and the trackballs are untouched.
 
 ## Install
 
@@ -59,5 +59,5 @@ journalctl -u kanata.service -f
 
 - Emergency exit: hold Left Ctrl + Space + Esc on the Imprint. kanata stops and the keyboard works without it. `sudo systemctl start kanata` brings it back.
 - kanata sees key codes, not key positions. The hands in `defhands` describe a QWERTY layout, which matches the Imprint base layer.
-- The Imprint is matched by its USB name. Over Bluetooth the device may report a different name. If the mods stop working there, find the name in `journalctl -u kanata.service` and add it to `linux-dev-names-include`.
+- The Imprint is matched by name. If the mods stop working on a connection, look for `device [...] is ignored` in `journalctl -u kanata.service` and add that name to `linux-dev-names-include`.
 - Only this computer gets the home row mods. On a machine without kanata the home row types plain letters.
